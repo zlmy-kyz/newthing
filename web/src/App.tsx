@@ -8,62 +8,48 @@ export default function App() {
   const ActiveComponent = activeExperiment.component;
 
   return (
-    <div className="min-h-screen bg-[#0b0e14] text-slate-100">
-      <header className="border-b border-slate-800/80 bg-[#0d1118]/90 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
+    <div className="min-h-screen bg-[#090c11] text-slate-100">
+      <header className="border-b border-white/[0.06] bg-[#0b0f15]/90 backdrop-blur">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-2.5">
           <div className="flex items-center gap-2.5">
-            <Atom className="h-5 w-5 text-emerald-400" />
-            <h1 className="text-base font-semibold tracking-tight text-slate-100">
+            <Atom className="h-4 w-4 text-emerald-400" />
+            <h1 className="text-sm font-semibold tracking-tight text-slate-200">
               科学原理可视化实验室
             </h1>
-            <span className="rounded bg-emerald-500/15 px-2 py-0.5 text-xs font-medium text-emerald-400">
-              {activeExperiment.tag}
-            </span>
           </div>
-          <span className="text-xs text-slate-400">
-            Vite · React · TypeScript · Three.js · Python
-          </span>
+
+          <nav aria-label="实验切换" className="flex flex-wrap items-center gap-1.5">
+            {EXPERIMENTS.map((exp) => {
+              const isSelected = exp.id === activeExperiment.id;
+              return (
+                <button
+                  key={exp.id}
+                  id={`nav-exp-${exp.id}`}
+                  type="button"
+                  onClick={() => setActiveId(exp.id)}
+                  className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-medium transition ${
+                    isSelected
+                      ? 'border-emerald-400/40 bg-emerald-500/12 text-emerald-300'
+                      : 'border-white/[0.06] bg-white/[0.02] text-slate-400 hover:border-white/15 hover:text-slate-200'
+                  }`}
+                >
+                  <Layers className="h-3 w-3" />
+                  <span>{exp.title}</span>
+                </button>
+              );
+            })}
+          </nav>
         </div>
       </header>
 
-      <main className="mx-auto flex max-w-6xl flex-col gap-5 px-4 py-5">
-        <nav aria-label="实验目录" className="flex flex-wrap gap-2">
-          {EXPERIMENTS.map((exp) => {
-            const isSelected = exp.id === activeExperiment.id;
-            return (
-              <button
-                key={exp.id}
-                type="button"
-                onClick={() => setActiveId(exp.id)}
-                className={`inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 text-sm transition ${
-                  isSelected
-                    ? 'border-emerald-500/60 bg-emerald-500/10 text-emerald-300'
-                    : 'border-slate-800 bg-[#111620] text-slate-300 hover:border-slate-700'
-                }`}
-              >
-                <Layers className="h-3.5 w-3.5" />
-                <span>{exp.title}</span>
-                {exp.status === 'planned' && (
-                  <span className="rounded bg-slate-800 px-1.5 py-0.5 text-[10px] text-slate-400">
-                    待实现
-                  </span>
-                )}
-              </button>
-            );
-          })}
-        </nav>
-
+      <main className="mx-auto max-w-7xl px-4 py-5">
         {ActiveComponent ? (
           <ActiveComponent />
         ) : (
-          <section className="rounded-xl border border-dashed border-slate-800 bg-[#111620] p-8 text-center">
+          <section className="rounded-xl border border-dashed border-white/10 bg-[#10141b] p-8 text-center">
             <h2 className="text-lg font-semibold text-slate-100">{activeExperiment.title}</h2>
             <p className="mx-auto mt-2 max-w-xl text-sm text-slate-400">
               {activeExperiment.summary}
-            </p>
-            <p className="mt-4 font-mono text-xs text-slate-500">
-              实现位置：python/experiments/{activeExperiment.id}/ + web/src/experiments/
-              {activeExperiment.id}/
             </p>
           </section>
         )}

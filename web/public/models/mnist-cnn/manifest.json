@@ -1,0 +1,164 @@
+{
+  "format": "newthing-tensor-bundle-v1",
+  "endianness": "little",
+  "totalBytes": 58152,
+  "metadata": {
+    "modelName": "MNIST Small CNN",
+    "dataset": "MNIST",
+    "inputShape": [
+      1,
+      28,
+      28
+    ],
+    "numClasses": 10,
+    "totalParams": 14538,
+    "testAccuracy": 0.9864,
+    "layers": [
+      {
+        "name": "input",
+        "label": "输入层",
+        "shape": [
+          28,
+          28,
+          1
+        ]
+      },
+      {
+        "name": "conv1",
+        "label": "卷积 1",
+        "shape": [
+          24,
+          24,
+          8
+        ],
+        "kernel": 5
+      },
+      {
+        "name": "pool1",
+        "label": "池化 1",
+        "shape": [
+          12,
+          12,
+          8
+        ],
+        "pool": 2
+      },
+      {
+        "name": "conv2",
+        "label": "卷积 2",
+        "shape": [
+          10,
+          10,
+          16
+        ],
+        "kernel": 3
+      },
+      {
+        "name": "pool2",
+        "label": "池化 2",
+        "shape": [
+          5,
+          5,
+          16
+        ],
+        "pool": 2
+      },
+      {
+        "name": "fc1",
+        "label": "全连接",
+        "shape": [
+          32
+        ]
+      },
+      {
+        "name": "output",
+        "label": "输出层",
+        "shape": [
+          10
+        ]
+      }
+    ]
+  },
+  "tensors": {
+    "conv1.weight": {
+      "shape": [
+        8,
+        1,
+        5,
+        5
+      ],
+      "dtype": "float32",
+      "byteOffset": 0,
+      "byteLength": 800,
+      "length": 200
+    },
+    "conv1.bias": {
+      "shape": [
+        8
+      ],
+      "dtype": "float32",
+      "byteOffset": 800,
+      "byteLength": 32,
+      "length": 8
+    },
+    "conv2.weight": {
+      "shape": [
+        16,
+        8,
+        3,
+        3
+      ],
+      "dtype": "float32",
+      "byteOffset": 832,
+      "byteLength": 4608,
+      "length": 1152
+    },
+    "conv2.bias": {
+      "shape": [
+        16
+      ],
+      "dtype": "float32",
+      "byteOffset": 5440,
+      "byteLength": 64,
+      "length": 16
+    },
+    "fc1.weight": {
+      "shape": [
+        32,
+        400
+      ],
+      "dtype": "float32",
+      "byteOffset": 5504,
+      "byteLength": 51200,
+      "length": 12800
+    },
+    "fc1.bias": {
+      "shape": [
+        32
+      ],
+      "dtype": "float32",
+      "byteOffset": 56704,
+      "byteLength": 128,
+      "length": 32
+    },
+    "fc2.weight": {
+      "shape": [
+        10,
+        32
+      ],
+      "dtype": "float32",
+      "byteOffset": 56832,
+      "byteLength": 1280,
+      "length": 320
+    },
+    "fc2.bias": {
+      "shape": [
+        10
+      ],
+      "dtype": "float32",
+      "byteOffset": 58112,
+      "byteLength": 40,
+      "length": 10
+    }
+  }
+}
