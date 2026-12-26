@@ -1,6 +1,11 @@
 import type { ComponentType } from 'react';
 
-export type ExperimentCategory = 'deep-learning' | 'physics' | 'mathematics' | 'algorithms';
+export type ExperimentCategory =
+  | 'deep-learning'
+  | 'hardware'
+  | 'physics'
+  | 'mathematics'
+  | 'algorithms';
 
 export interface ExperimentMeta {
   id: string;

@@ -1,11 +1,32 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Atom, Layers } from 'lucide-react';
-import { EXPERIMENTS } from './experiments/registry';
+import { EXPERIMENTS, getExperimentById } from './experiments/registry';
+
+function resolveInitialExperimentId(): string {
+  if (typeof window === 'undefined') return EXPERIMENTS[0].id;
+  const params = new URLSearchParams(window.location.search);
+  const fromQuery = params.get('exp');
+  if (fromQuery && getExperimentById(fromQuery)) {
+    return fromQuery;
+  }
+  const fromHash = window.location.hash.replace(/^#/, '');
+  if (fromHash && getExperimentById(fromHash)) {
+    return fromHash;
+  }
+  return EXPERIMENTS[0].id;
+}
 
 export default function App() {
-  const [activeId, setActiveId] = useState(EXPERIMENTS[0].id);
+  const [activeId, setActiveId] = useState<string>(resolveInitialExperimentId);
   const activeExperiment = EXPERIMENTS.find((item) => item.id === activeId) ?? EXPERIMENTS[0];
   const ActiveComponent = activeExperiment.component;
+
+  useEffect(() => {
+    document.title = `${activeExperiment.title} · 科学原理可视化实验室`;
+    const url = new URL(window.location.href);
+    url.searchParams.set('exp', activeExperiment.id);
+    window.history.replaceState(null, '', url.toString());
+  }, [activeExperiment]);
 
   return (
     <div className="min-h-screen bg-[#090c11] text-slate-100">
