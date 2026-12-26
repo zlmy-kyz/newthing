@@ -1,0 +1,9 @@
+{
+  "install": "sed -i '/case \\$- in/,/esac/d' ~/.bashrc 2>/dev/null || true; pnpm --dir web install && uv sync --project python",
+  "terminals": [
+    {
+      "name": "web-dev",
+      "command": "pnpm --dir web dev"
+    }
+  ]
+}
