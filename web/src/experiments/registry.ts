@@ -2,6 +2,7 @@ import type { ExperimentMeta } from './types';
 import { MnistCnnExperiment } from './mnist-cnn/MnistCnnExperiment';
 import { SystolicArrayExperiment } from './systolic-array/SystolicArrayExperiment';
 import { WaveFieldExperiment } from './wave-field/WaveFieldExperiment';
+import { YoloNmsExperiment } from './yolo-nms/YoloNmsExperiment';
 
 export const EXPERIMENTS: ExperimentMeta[] = [
   {
@@ -23,6 +24,16 @@ export const EXPERIMENTS: ExperimentMeta[] = [
       '周期精确模拟 TPU 权重驻留（WS）与 NPU 输出驻留（OS）脉动阵列、对角偏斜入队、PE 内部乘加器与零值跳过节能。',
     status: 'ready',
     component: SystolicArrayExperiment,
+  },
+  {
+    id: 'yolo-nms',
+    title: 'YOLO 网格 + NMS 检测',
+    tag: 'YOLOv2',
+    category: 'deep-learning',
+    summary:
+      '交互式 YOLOv2 32× 下采样网格解码、多 Anchor 候选框、置信度过滤与逐轮 NMS 交并比（IoU）抑制演示。',
+    status: 'ready',
+    component: YoloNmsExperiment,
   },
   {
     id: 'wave-interference',
